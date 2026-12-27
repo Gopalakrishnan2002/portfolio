@@ -1,106 +1,64 @@
+# Gopala Krishnan V — Developer Portfolio
 
-```md
-# 🚀 Akash Kumar – Personal Portfolio  
+Personal developer portfolio showcasing my skills, featured projects, internship experience, education, and resume as a **Java Full Stack Developer**.
 
-Welcome to my personal portfolio website! This portfolio showcases my skills, projects, and experience as a **Frontend Developer**. Built with **Next.js, Tailwind CSS, and JavaScript**, it provides an interactive and responsive experience.  
-
-🔗 **Live Portfolio:** [cwp-portfolio.netlify.app](https://cwp-portfolio.netlify.app/)  
-
----
-
-## 📌 Features  
-
-✅ **Fully Responsive** – Works on all devices.  
-🎨 **Dark Mode Support** – Toggle between light and dark mode.  
-⚡ **Smooth Animations** – Enhancing user experience with AOS.js.  
-🖥️ **Project Showcase** – Displaying my best work with GitHub links.  
-📄 **Download Resume** – Direct resume download option.  
-📩 **Contact Form** – Built-in form for direct communication.  
+**Live Site:** https://portfolio-six-lilac-th90thrx8o.vercel.app/  
+**Repository:** https://github.com/Gopalakrishnan2002/portfolio
 
 ---
 
-## 🛠 Tech Stack  
+## Features
 
-| Technology  | Usage |
-|------------|----------------|
-| **Next.js** | Framework for React |
-| **React.js** | Component-based UI |
-| **Tailwind CSS** | Styling & Layout |
-| **JavaScript (ES6)** | Interactivity & Logic |
-| **AOS.js** | Smooth animations |
-| **Lucide & FontAwesome** | Icons |
-| **EmailJS** | Contact form handling |
+- **Zero-build static site** — Fast HTML5, CSS3, and ES6 JavaScript deployed directly on Vercel.
+- **Accessible Light & Dark Mode** — FOUC-free theme initialization, `prefers-color-scheme` support, and WCAG AA+ verified contrast across all surfaces, buttons, forms, and footer.
+- **Inline SVG Iconography** — No heavy icon font CDN payload.
+- **Responsive Mobile-First Layout** — Scales cleanly from `320px` phones through desktop viewports with an accessible mobile navigation drawer.
+- **Accurate Scroll-Spy & Reduced Motion** — Uses `IntersectionObserver` for active nav highlights and honors `prefers-reduced-motion`.
+- **Working Contact Flow** — Client-side validation, one-click Copy Email button, and pre-filled `mailto:` composer (with an optional one-line `CONTACT_ENDPOINT` hook in `script.js` for Formspree or Web3Forms).
 
 ---
 
-## 📂 Folder Structure  
+## Tech Stack
 
-```
+- HTML5 (semantic markup, Open Graph metadata, JSON-LD `Person` schema)
+- CSS3 (custom properties, CSS Grid, Flexbox, responsive fluid typography)
+- Vanilla JavaScript (ES6)
+- Google Fonts (`Space Grotesk`, `Plus Jakarta Sans`, `JetBrains Mono`)
+- Vercel (static hosting + security/cache headers via `vercel.json`)
+
+---
+
+## Project Structure
+
+```text
 portfolio/
-│── public/               # Static assets (images, icons)
-│── components/           # Reusable React components
-│── pages/                # Portfolio pages (Home, Projects, Contact)
-│── styles/               # Tailwind CSS and global styles
-│── script.js             # Main JavaScript functions
-│── README.md             # Documentation
+├── index.html                   # Main single-page portfolio
+├── styles.css                   # Design tokens, light/dark themes, responsive layout
+├── script.js                    # Theme toggle, nav drawer, scroll-spy, contact logic
+├── favicon.svg                  # GK monogram favicon
+├── vercel.json                  # Security and caching headers
+├── Gopalakrishnan.v.pdf         # Downloadable resume PDF
+├── gopalakrishnannnn_11zon.jpeg # Profile portrait
+└── README.md                    # Project documentation
 ```
 
 ---
 
-## 🚀 Setup & Installation  
+## Local Preview
 
-### 1️⃣ Clone the Repository  
+Open `index.html` with any static server (no build step required):
+
 ```sh
-git clone https://github.com/codewithpanda28/portfolio.git
-cd portfolio
+npx serve .
 ```
 
-### 2️⃣ Install Dependencies  
-```sh
-npm install
-# or
-yarn install
-```
-
-### 3️⃣ Run the Development Server  
-```sh
-npm run dev
-# or
-yarn dev
-```
-Visit **[http://localhost:3000](http://localhost:3000)** to view the portfolio.  
-
-### 4️⃣ Build for Deployment  
-```sh
-npm run build
-# or
-yarn build
-```
+Or use VS Code Live Server.
 
 ---
 
-## 📬 Contact Me  
+## Connect
 
-📧 **Email:** [akashkumar.webdev@gmail.com](mailto:akashkumar.webdev@gmail.com)  
-📞 **Phone:** +91 8252472186  
-
-### 🌐 Connect with Me  
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/panda_creation_29)  
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/codewithpanda28/)  
-[![GitHub](https://img.shields.io/badge/GitHub-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/codewithpanda28?tab=repositories)  
-[![YouTube](https://img.shields.io/badge/YouTube-%23FF0000.svg?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@NexCodeUI)  
-
----
-
-## 📜 License  
-This portfolio is licensed under the **MIT License** – Feel free to use and modify.  
-```
-
-### ✅ What This README Covers:
-✔ **Your Portfolio’s Purpose**  
-✔ **Features & Technologies Used**  
-✔ **Folder Structure**  
-✔ **Installation & Deployment Steps**  
-✔ **Contact & Social Links**  
-
-Now, you can upload this README file to your **GitHub repository** to give visitors a clear understanding of your **portfolio website**. Let me know if you need any modifications! 🚀🔥
+- **Email:** [gopal2002krishna@gmail.com](mailto:gopal2002krishna@gmail.com)
+- **GitHub:** [Gopalakrishnan2002](https://github.com/Gopalakrishnan2002)
+- **LinkedIn:** [gopalakrishnan02](https://www.linkedin.com/in/gopalakrishnan02/)
+- **Location:** Dindigul, Tamil Nadu, India
