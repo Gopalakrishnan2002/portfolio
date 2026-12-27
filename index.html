@@ -1,38 +1,113 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Gopala Krishnan - Java Full Stack Developer Portfolio. Skilled in Java, SQL, HTML, CSS and JavaScript."
+      content="Gopala Krishnan V — Java Full Stack Developer skilled in Core Java, Spring Boot, REST APIs, SQL, MySQL, HTML, CSS, and JavaScript. View projects, internship experience, education, and resume."
     />
-    <title>Gopala Krishnan | Java Full Stack Developer</title>
+    <meta name="author" content="Gopala Krishnan V" />
+    <meta name="theme-color" content="#060B18" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Gopala Krishnan V | Java Full Stack Developer"
+    />
+    <meta
+      property="og:description"
+      content="Java Full Stack Developer building clean Spring Boot APIs, MySQL-backed systems, and modern responsive web interfaces."
+    />
+    <meta
+      property="og:url"
+      content="https://portfolio-six-lilac-th90thrx8o.vercel.app/"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Gopala Krishnan V | Java Full Stack Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Java Full Stack Developer skilled in Java, Spring Boot, REST APIs, MySQL, and web technologies."
+    />
+
+    <link
+      rel="canonical"
+      href="https://portfolio-six-lilac-th90thrx8o.vercel.app/"
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <title>Gopala Krishnan V | Java Full Stack Developer</title>
+
+    <!-- Prevent Flash of Unstyled Theme (defaults to Dark Navy) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-
-    <!-- CSS -->
+    <!-- Styles -->
     <link rel="stylesheet" href="styles.css" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Gopala Krishnan V",
+        "jobTitle": "Java Full Stack Developer",
+        "url": "https://portfolio-six-lilac-th90thrx8o.vercel.app/",
+        "email": "mailto:gopal2002krishna@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dindigul",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "N.S.N College of Engineering and Technology"
+        },
+        "sameAs": [
+          "https://github.com/Gopalakrishnan2002",
+          "https://www.linkedin.com/in/gopalakrishnan02/"
+        ]
+      }
+    </script>
   </head>
 
-  <body>
-    <!-- Navbar -->
-    <header class="header">
-      <nav class="navbar container">
-        <a href="#" class="logo">Gopala <span>Krishnan</span></a>
-        <ul class="nav-links">
+  <body id="top">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Hairline Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Glassmorphic Sticky Navbar -->
+    <header class="header" id="site-header">
+      <nav class="navbar container" aria-label="Primary navigation">
+        <a href="#top" class="logo" aria-label="Gopala Krishnan — Back to top">
+          <span class="logo-mark" aria-hidden="true">GK</span>
+          <span class="logo-text">Gopala <span>Krishnan</span></span>
+        </a>
+
+        <ul class="nav-links" id="primary-nav">
+          <li class="nav-indicator" id="nav-indicator" aria-hidden="true" role="presentation"></li>
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
@@ -43,610 +118,2056 @@
 
         <div class="nav-actions">
           <button
-            id="theme-toggle"
-            class="theme-toggle-btn"
-            aria-label="Toggle Theme"
+            id="cmd-trigger"
+            class="cmd-trigger-btn"
+            type="button"
+            aria-label="Open quick command palette"
+            title="Quick search (Ctrl+K)"
           >
-            <i class="fas fa-moon"></i>
+            <!-- Lucide: search -->
+            <svg
+              class="icon icon-xs"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span class="cmd-trigger-label">Search</span>
+            <kbd class="cmd-kbd">Ctrl K</kbd>
           </button>
-          <div class="menu-toggle" id="mobile-menu">
-            <i class="fas fa-bars"></i>
-          </div>
+
+          <button
+            id="theme-toggle"
+            class="icon-btn theme-toggle-btn"
+            type="button"
+            aria-label="Switch to light mode"
+            aria-pressed="true"
+          >
+            <!-- Lucide: moon -->
+            <svg
+              class="icon icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <!-- Lucide: sun -->
+            <svg
+              class="icon icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+
+          <button
+            id="mobile-menu"
+            class="icon-btn menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <!-- Lucide: menu -->
+            <svg
+              class="icon icon-menu"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+            <!-- Lucide: x -->
+            <svg
+              class="icon icon-close"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
         </div>
       </nav>
     </header>
 
-    <main>
+    <main id="main-content">
       <!-- Hero Section -->
-      <section id="hero" class="hero section">
-        <div class="container hero-container">
-          <div class="hero-content" data-reveal="left">
-            <span class="greeting">Hello, </span
-            ><span class="greeting1">I'm</span>
-            <h1 class="hero-title">Gopala Krishnan</h1>
-            <!-- <h2 class=>Java Full Stack Developer</h2> -->
-            <div class="hero-role-wrapper">
-              <span class="role-prefix">I Am a</span>
-              <div class="hero-role">
-                <span class="typed-text">FRESHER</span>
-                <span class="typed-text">CODER</span>
-                <span class="typed-text">DEVELOPER</span>
-                <span class="typed-text">PROGRAMMER</span>
-                <span class="typed-text">DESIGNER</span>
-                <span class="typed-text">FRESHER</span>
+      <section id="hero" class="hero">
+        <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-3" aria-hidden="true"></div>
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+
+        <div class="container hero-wrapper">
+          <div class="hero-layout">
+            <div class="hero-content" data-reveal="up">
+              <div class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Open to Entry-Level Full Stack Opportunities</span>
               </div>
-            </div>
-            <p class="hero-tagline">
-              Aspiring Full Stack Developer skilled in Java, React, HTML, CSS,
-              JavaScript, and SQL. Passionate about building responsive,
-              user-friendly web applications. Eager to start my software
-              development career, contribute to real-world projects, and
-              continuously learn and grow.
-            </p>
 
-            <div class="btn-group">
-              <a
-                href="Gopalakrishnan.v.pdf"
-                target="_blank"
-                class="btn btn-primary btn-ripple"
-              >
-                <i class="fas fa-download"></i> Download Resume
-              </a>
-              <a
-                href="https://github.com/Gopalakrishnan2002"
-                target="_blank"
-                class="btn btn-secondary btn-ripple"
-              >
-                <i class="fab fa-github"></i> View GitHub
-              </a>
-              <a href="#contact" class="btn btn-outline btn-ripple"
-                >Contact Me</a
-              >
-            </div>
-          </div>
-          <div class="hero-image-wrapper" data-reveal="right">
-            <div class="hero-image-frame">
-              <img
-                src="gopalakrishnannnn_11zon.jpeg"
-                alt="Gopala Krishnan"
-                class="hero-img"
-                onerror="
-                  this.src =
-                    'https://via.placeholder.com/400x400.png?text=Profile+Image'
-                "
-              />
-              <div class="experience-badge">
-                <span class="badge-icon"
-                  ><i id="role-icon" class="fas fa-code"></i
-                ></span>
-                <!-- <span class="badge-text">Full Stack<br>Developer</span> -->
-                <span id="role" class="fade-text"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="scroll-down">
-          <a href="#about"><i class="fas fa-chevron-down"></i></a>
-        </div>
-      </section>
+              <h1 class="hero-title">
+                Gopala <span class="title-accent">Krishnan</span>
+              </h1>
 
-      <!-- About Section -->
-      <section id="about" class="about section">
-        <div class="container">
-          <div class="section-title-wrap" data-reveal="up">
-            <span class="subtitle">Discover</span>
-            <h2 class="section-title">About Me</h2>
-          </div>
-
-          <div class="about-grid">
-            <div class="about-text" data-reveal="left">
-              <p class="lead-text">
-                I am a recent Computer Science graduate with a CGPA of 8, deeply
-                passionate about building scalable and efficient software
-                architectures.
+              <p class="hero-role">
+                <span class="role-title">Java Full Stack Developer</span>
+                <span class="role-divider" aria-hidden="true">•</span>
+                <span class="role-mono">B.E. CSE ’24</span>
               </p>
-              <p>
-                Through my academic and professional journey, I have cultivated
-                a strong foundation in computer science principles. I completed
-                a Full Stack Developer Internship at Codveda Technologies, where
-                I applied my web development knowledge to real-world scenarios,
-                solving problems and creating intuitive user interfaces.
+
+              <p class="hero-tagline">
+                Computer Science graduate focused on building clean, responsive
+                web applications from backend APIs to user interfaces using
+                Java, Spring Boot, React, JavaScript, HTML, CSS, and MySQL.
               </p>
-              <p>
-                Currently, I am expanding my technical repertoire by undergoing
-                Java Full Stack training at QSpiders, Chennai. I thrive on
-                challenges and constantly seek opportunities to learn new
-                technologies and improve my problem-solving skills.
-              </p>
-            </div>
-            <div class="about-stats" data-reveal="right">
-              <div class="stat-card">
-                <div class="stat-icon">
-                  <i class="fas fa-graduation-cap"></i>
-                </div>
-                <h3>B.E. CSE</h3>
-                <p>Recent Graduate</p>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-laptop-code"></i></div>
-                <h3>Full Stack</h3>
-                <p>Trained Developer</p>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-award"></i></div>
-                <h3>8.0</h3>
-                <p>CGPA</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- Skills Section -->
-      <section id="skills" class="skills section bg-light">
-        <div class="container">
-          <div class="section-title-wrap text-center" data-reveal="up">
-            <span class="subtitle">My Expertise</span>
-            <h2 class="section-title">Technical Skills</h2>
-          </div>
-
-          <div class="skills-wrapper" data-reveal="up">
-            <!-- Programming Languages -->
-            <div class="skills-category">
-              <h3 class="category-title">
-                <i class="fas fa-code"></i> Programming Languages
-              </h3>
-              <div class="category-skills">
-                <span class="skill-tag"
-                  ><i class="fab fa-java java-color"></i> Java</span
-                >
-                <span class="skill-tag"
-                  ><i class="fab fa-js js-color"></i> JavaScript</span
-                >
-              </div>
-            </div>
-
-            <!-- Backend Technologies -->
-            <div class="skills-category">
-              <h3 class="category-title">
-                <i class="fas fa-server"></i> Backend Technologies
-              </h3>
-              <div class="category-skills">
-                <span class="skill-tag"
-                  ><i class="fas fa-leaf" style="color: #6db33f"></i>
-                  Spring</span
-                >
-                <span class="skill-tag"
-                  ><i class="fas fa-power-off" style="color: #6db33f"></i>
-                  Spring Boot</span
-                >
-                <span class="skill-tag"
-                  ><i class="fas fa-database db-color"></i> JDBC</span
-                >
-                <span class="skill-tag"
-                  ><i class="fas fa-layer-group" style="color: #bcae79"></i>
-                  Hibernate (Basics)</span
-                >
-                <span class="skill-tag"
-                  ><i class="fas fa-network-wired" style="color: #00758f"></i>
-                  REST APIs</span
-                >
-              </div>
-            </div>
-
-            <!-- Frontend Technologies -->
-            <div class="skills-category">
-              <h3 class="category-title">
-                <i class="fas fa-laptop-code"></i> Frontend Technologies
-              </h3>
-              <div class="category-skills">
-                <span class="skill-tag"
-                  ><i class="fab fa-html5 html-color"></i> HTML</span
-                >
-                <span class="skill-tag"
-                  ><i class="fab fa-css3-alt css-color"></i> CSS</span
-                >
-                <span class="skill-tag"
-                  ><i class="fab fa-bootstrap" style="color: #7952b3"></i>
-                  Bootstrap</span
-                >
-              </div>
-            </div>
-
-            <!-- Databases -->
-            <div class="skills-category">
-              <h3 class="category-title">
-                <i class="fas fa-database"></i> Databases
-              </h3>
-              <div class="category-skills">
-                <span class="skill-tag"
-                  ><i class="fas fa-database sql-color"></i> MySQL</span
-                >
-                <span class="skill-tag"
-                  ><i class="fas fa-database" style="color: #f80000"></i>
-                  Oracle</span
-                >
-                <span class="skill-tag"
-                  ><i class="fas fa-table sql-color"></i> SQL</span
-                >
-              </div>
-            </div>
-
-            <!-- Tools & IDEs -->
-            <div class="skills-category">
-              <h3 class="category-title">
-                <i class="fas fa-tools"></i> Tools & IDEs
-              </h3>
-              <div class="category-skills">
-                <span class="skill-tag"
-                  ><i class="fab fa-git-alt git-color"></i> Git</span
-                >
-                <span class="skill-tag"
-                  ><i class="fab fa-github"></i> GitHub</span
-                >
-                <span class="skill-tag"
-                  ><i class="fas fa-moon" style="color: #2c2255"></i>
-                  Eclipse</span
-                >
-                <span class="skill-tag"
-                  ><i class="fas fa-laptop-code" style="color: #000000"></i>
-                  IntelliJ IDEA</span
-                >
-                <span class="skill-tag"
-                  ><i class="fas fa-code" style="color: #0078d7"></i> VS
-                  Code</span
-                >
-                <span class="skill-tag"
-                  ><i class="fas fa-space-shuttle" style="color: #ff6c37"></i>
-                  Postman (Basics)</span
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Projects Section -->
-      <section id="projects" class="projects section">
-        <div class="container">
-          <div class="section-title-wrap" data-reveal="up">
-            <span class="subtitle">My Work</span>
-            <h2 class="section-title">Featured Projects</h2>
-          </div>
-
-          <div class="projects-grid">
-            <!-- Project 1 -->
-            <div class="project-card" data-reveal="up">
-              <div class="project-content">
-                <div class="project-header">
-                  <div class="project-folder">
-                    <i class="far fa-folder-open"></i>
-                  </div>
-                  <div class="project-links">
-                    <a href="#" aria-label="GitHub Link"
-                      ><i class="fab fa-github"></i
-                    ></a>
-                  </div>
-                </div>
-                <h3 class="project-title">Student Management System</h3>
-                <p class="project-desc">
-                  A robust desktop/web application designed to manage student
-                  records efficiently. It handles administrative tasks, student
-                  enrollment, and academic tracking securely via a central
-                  database.
-                </p>
-                <div class="project-tech">
-                  <span>Java</span>
-                  <span>SQL</span>
-                  <span>JDBC</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Project 2 -->
-            <div
-              class="project-card"
-              data-reveal="up"
-              style="transition-delay: 100ms"
-            >
-              <div class="project-content">
-                <div class="project-header">
-                  <div class="project-folder">
-                    <i class="far fa-folder-open"></i>
-                  </div>
-                  <div class="project-links">
-                    <a href="#" aria-label="GitHub Link"
-                      ><i class="fab fa-github"></i
-                    ></a>
-                  </div>
-                </div>
-                <h3 class="project-title">E-commerce Website</h3>
-                <p class="project-desc">
-                  A fully responsive e-commerce storefront showcasing
-                  interactive product browsing, a dynamic shopping cart, and
-                  seamless user experience across devices.
-                </p>
-                <div class="project-tech">
-                  <span>HTML5</span>
-                  <span>CSS3</span>
-                  <span>JavaScript</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div
-              class="project-card"
-              data-reveal="up"
-              style="transition-delay: 200ms"
-            >
-              <div class="project-content">
-                <div class="project-header">
-                  <div class="project-folder">
-                    <i class="far fa-folder-open"></i>
-                  </div>
-                  <div class="project-links">
-                    <a href="#" aria-label="GitHub Link"
-                      ><i class="fab fa-github"></i
-                    ></a>
-                  </div>
-                </div>
-                <h3 class="project-title">Personal Portfolio Website</h3>
-                <p class="project-desc">
-                  A modern, clean, and responsive personal portfolio to showcase
-                  my resume, skills, and projects, built with modern UI
-                  principles, custom animations, and clean typography.
-                </p>
-                <div class="project-tech">
-                  <span>HTML</span>
-                  <span>CSS</span>
-                  <span>JavaScript</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Project 4 -->
-            <div
-              class="project-card"
-              data-reveal="up"
-              style="transition-delay: 100ms"
-            >
-              <div class="project-content">
-                <div class="project-header">
-                  <div class="project-folder">
-                    <i class="far fa-folder-open"></i>
-                  </div>
-                  <div class="project-links">
-                    <a href="#" aria-label="GitHub Link"
-                      ><i class="fab fa-github"></i
-                    ></a>
-                  </div>
-                </div>
-                <h3 class="project-title">TO-DO List</h3>
-                <p class="project-desc">
-                  A To-Do List project is a simple application used to create,
-                  manage, and track daily tasks. Users can add, edit, and delete
-                  tasks, helping them stay organized and improve productivity.
-                  It is commonly built using technologies like HTML, CSS,
-                  JavaScript, or frameworks like React.
-                </p>
-                <div class="project-tech">
-                  <span>HTML5</span>
-                  <span>CSS3</span>
-                  <span>JavaScript</span>
-                  <span>React</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Project 5 -->
-            <div
-              class="project-card"
-              data-reveal="up"
-              style="transition-delay: 100ms"
-            >
-              <div class="project-content">
-                <div class="project-header">
-                  <div class="project-folder">
-                    <i class="far fa-folder-open"></i>
-                  </div>
-                  <div class="project-links">
-                    <a href="#" aria-label="GitHub Link"
-                      ><i class="fab fa-github"></i
-                    ></a>
-                  </div>
-                </div>
-                <h3 class="project-title">Cricket Scoreboard Project</h3>
-                <p class="project-desc">
-                  The Cricket Scoreboard is a web application developed using
-                  React that displays live match scores, including runs,
-                  wickets, overs, and player statistics. The application allows
-                  users to update scores dynamically and view match progress in
-                  real-time. This project demonstrates the use of React
-                  components, state management, and event handling.
-                </p>
-                <div class="project-tech">
-                  <span>HTML5</span>
-                  <span>CSS3</span>
-                  <span>JavaScript</span>
-                  <span>React</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Experience & Education Section -->
-      <section id="resume-section" class="bg-light section">
-        <div class="container dual-col-grid">
-          <!-- Experience -->
-          <div class="timeline-container" id="experience" data-reveal="left">
-            <div class="section-title-wrap">
-              <span class="subtitle">Career</span>
-              <h2 class="section-title">Experience</h2>
-            </div>
-
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                  <span class="timeline-date">May 2025 – Jun 2025</span>
-                  <h3 class="timeline-title">Full Stack Developer Intern</h3>
-                  <h4 class="timeline-subtitle">Codveda Technologies</h4>
-                  <p class="timeline-desc">
-                    Assisted in the development of web applications emphasizing
-                    responsive design and functional backend integration.
-                    Communicated directly with senior developers to design and
-                    implement client-centric solutions.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Education -->
-          <div class="timeline-container" id="education" data-reveal="right">
-            <div class="section-title-wrap">
-              <span class="subtitle">Academic</span>
-              <h2 class="section-title">Education</h2>
-            </div>
-
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                  <span class="timeline-date">Graduated</span>
-                  <h3 class="timeline-title">B.E Computer Science</h3>
-                  <h4 class="timeline-subtitle">
-                    N.S.N College of Engineering and Technology
-                  </h4>
-                  <p class="timeline-desc">
-                    Built a strong foundation in core software engineering, data
-                    structures, algorithms, and full-stack web development.
-                    Graduated with a CGPA of 8.
-                  </p>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                  <span class="timeline-date">Current</span>
-                  <h3 class="timeline-title">JAVA Full Stack Training</h3>
-                  <h4 class="timeline-subtitle">QSpiders, Chennai</h4>
-                  <p class="timeline-desc">
-                    Undergoing intensive training focusing on JAVA, database
-                    management, and robust backend frameworks to expand
-                    full-stack capabilities.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Contact Section -->
-      <section id="contact" class="contact section">
-        <div class="container">
-          <div class="section-title-wrap text-center" data-reveal="up">
-            <span class="subtitle">Get In Touch</span>
-            <h2 class="section-title">Contact Me</h2>
-          </div>
-
-          <div class="contact-wrapper">
-            <div class="contact-info" data-reveal="left">
-              <div class="contact-card">
-                <div class="contact-icon email-icon">
-                  <i class="fas fa-envelope"></i>
-                </div>
-                <div class="contact-details">
-                  <h3>Mail</h3>
-                  <a href="mailto:gopal2002krishna@gmail.com"
-                    >gopal2002krishna@gmail.com</a
+              <div class="btn-group">
+                <a href="#projects" class="btn btn-primary">
+                  <!-- Lucide: folder-kanban -->
+                  <svg
+                    class="icon icon-sm"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
                   >
-                </div>
-              </div>
-              <div class="contact-card">
-                <div class="contact-icon">
-                  <i class="fas fa-map-marker-alt"></i>
-                </div>
-                <div class="contact-details">
-                  <h3>Location</h3>
-                  <p>Tamil Nadu, India</p>
-                </div>
-              </div>
-              <div class="contact-social">
+                    <path
+                      d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"
+                    />
+                    <path d="M8 10v4" />
+                    <path d="M12 10v2" />
+                    <path d="M16 10v6" />
+                  </svg>
+                  <span>View Projects</span>
+                </a>
+
                 <a
-                  href="https://github.com/Gopalakrishnan2002"
+                  href="Gopalakrishnan.v.pdf"
+                  download="Gopala-Krishnan-Resume.pdf"
                   target="_blank"
-                  class="social-btn github"
-                  ><i class="fab fa-github"></i
-                ></a>
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  <!-- Lucide: download -->
+                  <svg
+                    class="icon icon-sm"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" x2="12" y1="15" y2="3" />
+                  </svg>
+                  <span>Download Resume</span>
+                </a>
+              </div>
+
+              <div class="hero-social-bar" aria-label="Developer profiles">
                 <a
                   href="https://www.linkedin.com/in/gopalakrishnan02/"
                   target="_blank"
-                  class="social-btn linkedin"
-                  ><i class="fab fa-linkedin-in"></i
-                ></a>
+                  rel="noopener noreferrer"
+                  class="hero-social-link"
+                  aria-label="Gopala Krishnan on LinkedIn"
+                >
+                  <svg
+                    class="icon icon-xs"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"
+                    />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+
                 <a
-                  href="https://wa.me/919626827331"
+                  href="https://github.com/Gopalakrishnan2002"
                   target="_blank"
-                  class="social-btn whatsapp"
-                  ><i class="fab fa-whatsapp"></i
-                ></a>
-                <a
-                  href="https://www.instagram.com/"
-                  target="_blank"
-                  class="social-btn instagram"
-                  ><i class="fab fa-instagram"></i
-                ></a>
+                  rel="noopener noreferrer"
+                  class="hero-social-link"
+                  aria-label="Gopala Krishnan on GitHub"
+                >
+                  <svg
+                    class="icon icon-xs"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.55 2.55 0 0 0 3.49 1 2.56 2.56 0 0 1 .76-1.6c-2.66-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.23-3.22 4.3 4.3 0 0 1 .12-3.17s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23a4.3 4.3 0 0 1 .12 3.17 4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.63-5.48 5.92a2.86 2.86 0 0 1 .82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"
+                    />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+
+                <span class="social-sep" aria-hidden="true"></span>
+
+                <span class="hero-location">
+                  <!-- Lucide: map-pin -->
+                  <svg
+                    class="icon icon-xs"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                    />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Tamil Nadu, India
+                </span>
               </div>
             </div>
 
-            <div class="contact-form-container" data-reveal="right">
-              <form id="contactForm" class="contact-form">
+            <div class="hero-media" data-reveal="up">
+              <div class="portrait-bento">
+                <div class="portrait-frame">
+                  <img
+                    src="gopalakrishnannnn_11zon.jpeg"
+                    alt="Portrait of Gopala Krishnan, Java Full Stack Developer"
+                    class="hero-img"
+                    width="655"
+                    height="842"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                  <div class="portrait-vignette" aria-hidden="true"></div>
+                  <div class="portrait-glass-chip">
+                    <div>
+                      <span class="chip-eyebrow">Education</span>
+                      <span class="chip-value">B.E. CSE · 2024</span>
+                    </div>
+                    <span class="chip-badge">8.0 CGPA</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Bento Quick-Stats Bar -->
+          <div class="hero-bento-strip" data-reveal="up">
+            <div class="stat-tile">
+              <span class="stat-tile-icon" aria-hidden="true">
+                <!-- Lucide: server -->
+                <svg
+                  class="icon icon-sm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                  <line x1="6" x2="6.01" y1="6" y2="6" />
+                  <line x1="6" x2="6.01" y1="18" y2="18" />
+                </svg>
+              </span>
+              <div>
+                <span class="stat-tile-label">Backend</span>
+                <span class="stat-tile-value">Java · Spring Boot</span>
+              </div>
+            </div>
+
+            <div class="stat-tile">
+              <span class="stat-tile-icon" aria-hidden="true">
+                <!-- Lucide: code-2 -->
+                <svg
+                  class="icon icon-sm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m18 16 4-4-4-4" />
+                  <path d="m6 8-4 4 4 4" />
+                  <path d="m14.5 4-5 16" />
+                </svg>
+              </span>
+              <div>
+                <span class="stat-tile-label">Frontend</span>
+                <span class="stat-tile-value">React · JS · HTML · CSS</span>
+              </div>
+            </div>
+
+            <div class="stat-tile">
+              <span class="stat-tile-icon" aria-hidden="true">
+                <!-- Lucide: database -->
+                <svg
+                  class="icon icon-sm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                  <path d="M3 12a9 3 0 0 0 18 0" />
+                </svg>
+              </span>
+              <div>
+                <span class="stat-tile-label">Database</span>
+                <span class="stat-tile-value">MySQL · Oracle · SQL</span>
+              </div>
+            </div>
+
+            <div class="stat-tile">
+              <span class="stat-tile-icon" aria-hidden="true">
+                <!-- Lucide: briefcase -->
+                <svg
+                  class="icon icon-sm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                  <rect width="20" height="14" x="2" y="6" rx="2" />
+                </svg>
+              </span>
+              <div>
+                <span class="stat-tile-label">Internship</span>
+                <span class="stat-tile-value">Codveda Technologies</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Bento Section -->
+      <section id="about" class="section section-tinted">
+        <div class="container">
+          <div class="section-header" data-reveal="up">
+            <span class="section-index">01 / About Me</span>
+            <h2 class="section-title">
+              Building clean, reliable web applications end to end.
+            </h2>
+          </div>
+
+          <div class="bento-grid bento-about" data-reveal="up">
+            <!-- Developer Introduction (span 7) -->
+            <article class="bento-card about-main span-7">
+              <span class="mini-label">Developer Profile</span>
+              <p class="lead-text">
+                I'm Gopala Krishnan, a 2024 B.E. Computer Science and
+                Engineering graduate passionate about developing full-stack web
+                applications that are practical, responsive, and easy to
+                maintain.
+              </p>
+              <p>
+                I enjoy working across the entire web stack—designing RESTful
+                backend services and CRUD workflows with
+                <strong>Java, Spring Boot, and MySQL</strong>, and crafting
+                clean user interfaces with
+                <strong>HTML, CSS, JavaScript, and React</strong>.
+              </p>
+              <p>
+                I'm actively looking for entry-level Java Developer, Full Stack
+                Developer, or Associate Software Engineer opportunities where I
+                can contribute to real-world products and keep growing as an
+                engineer.
+              </p>
+            </article>
+
+            <!-- Education & Career Stack (span 5) -->
+            <div class="about-side span-5">
+              <article class="bento-card mini-card">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: graduation-cap -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+                    />
+                    <path d="M22 10v6" />
+                    <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="mini-label">Education · 2020–2024</span>
+                  <h3 class="mini-title">
+                    B.E. Computer Science &amp; Engineering
+                  </h3>
+                  <p class="mini-sub">
+                    N.S.N College of Engineering and Technology, Karur · CGPA
+                    8.0
+                  </p>
+                </div>
+              </article>
+
+              <article class="bento-card mini-card">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: briefcase -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    <rect width="20" height="14" x="2" y="6" rx="2" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="mini-label">Internship · May–Jul 2025</span>
+                  <h3 class="mini-title">Full Stack Developer Intern</h3>
+                  <p class="mini-sub">
+                    Codveda Technologies · Java, Spring Boot, MySQL &amp;
+                    responsive web UI
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Web Application Focus Card (span 6) -->
+            <article class="bento-card web-focus-card bento-accent-glow span-6">
+              <div class="focus-head">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: globe -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="mini-label">Interest</span>
+                  <h3 class="mini-title">Web Application Development</h3>
+                </div>
+              </div>
+              <p class="mini-desc">
+                Passionate about turning requirements into responsive,
+                user-friendly web apps—combining structured MVC backends and
+                optimized SQL queries with clean, accessible frontend layouts.
+              </p>
+            </article>
+
+            <!-- Technology Highlights Card (span 6) -->
+            <article class="bento-card tech-highlights-card span-6">
+              <div class="focus-head">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: cpu -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="16" height="16" x="4" y="4" rx="2" />
+                    <rect width="6" height="6" x="9" y="9" rx="1" />
+                    <path d="M15 2v2" />
+                    <path d="M15 20v2" />
+                    <path d="M2 15h2" />
+                    <path d="M2 9h2" />
+                    <path d="M20 15h2" />
+                    <path d="M20 9h2" />
+                    <path d="M9 2v2" />
+                    <path d="M9 20v2" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="mini-label">Core Technologies</span>
+                  <h3 class="mini-title">Technology Highlights</h3>
+                </div>
+              </div>
+              <div class="pill-list tech-highlight-pills">
+                <span class="pill highlight-pill">Java</span>
+                <span class="pill highlight-pill">Spring Boot</span>
+                <span class="pill highlight-pill">React</span>
+                <span class="pill highlight-pill">JavaScript</span>
+                <span class="pill highlight-pill">HTML</span>
+                <span class="pill highlight-pill">CSS</span>
+                <span class="pill highlight-pill">MySQL</span>
+              </div>
+            </article>
+
+            <!-- Current Training Banner (span 12) -->
+            <article class="bento-card training-banner span-12">
+              <div class="banner-left">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: code-2 -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m18 16 4-4-4-4" />
+                    <path d="m6 8-4 4 4 4" />
+                    <path d="m14.5 4-5 16" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="mini-label"
+                    >Current Training · Oct 2024 – Present</span
+                  >
+                  <h3 class="mini-title">
+                    Java Full Stack Developer Training — QSpiders, Chennai
+                  </h3>
+                </div>
+              </div>
+              <div class="pill-list">
+                <span class="pill">Core Java</span>
+                <span class="pill">JDBC</span>
+                <span class="pill">Servlets &amp; JSP</span>
+                <span class="pill">Spring</span>
+                <span class="pill">Spring Boot</span>
+                <span class="pill">Hibernate</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Skills Bento Section -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-header" data-reveal="up">
+            <span class="section-index">02 / Technical Skills</span>
+            <h2 class="section-title">Stack &amp; engineering toolkit.</h2>
+          </div>
+
+          <div class="bento-grid bento-skills" data-reveal="up">
+            <article class="bento-card skill-card bento-accent-glow span-7">
+              <div class="skill-card-head">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: server -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                    <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                    <line x1="6" x2="6.01" y1="6" y2="6" />
+                    <line x1="6" x2="6.01" y1="18" y2="18" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Backend Technologies</h3>
+                  <p class="skill-sub">
+                    RESTful APIs, MVC architecture, database integration
+                  </p>
+                </div>
+              </div>
+              <div class="pill-list">
+                <span class="pill">Spring</span>
+                <span class="pill">Spring Boot</span>
+                <span class="pill">REST APIs</span>
+                <span class="pill">JDBC</span>
+                <span class="pill">Servlets &amp; JSP</span>
+                <span class="pill">Hibernate (Basics)</span>
+              </div>
+            </article>
+
+            <article class="bento-card skill-card span-5">
+              <div class="skill-card-head">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: terminal -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="4 17 10 11 4 5" />
+                    <line x1="12" x2="20" y1="19" y2="19" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Languages</h3>
+                  <p class="skill-sub">Core programming &amp; querying</p>
+                </div>
+              </div>
+              <div class="pill-list">
+                <span class="pill">Core Java</span>
+                <span class="pill">JavaScript</span>
+                <span class="pill">SQL</span>
+              </div>
+            </article>
+
+            <article class="bento-card skill-card span-4">
+              <div class="skill-card-head">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: database -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                    <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                    <path d="M3 12a9 3 0 0 0 18 0" />
+                  </svg>
+                </span>
+                <h3>Databases</h3>
+              </div>
+              <div class="pill-list">
+                <span class="pill">MySQL</span>
+                <span class="pill">Oracle</span>
+                <span class="pill">SQL Optimization</span>
+              </div>
+            </article>
+
+            <article class="bento-card skill-card span-4">
+              <div class="skill-card-head">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: layout-grid -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="7" height="7" x="3" y="3" rx="1" />
+                    <rect width="7" height="7" x="14" y="3" rx="1" />
+                    <rect width="7" height="7" x="14" y="14" rx="1" />
+                    <rect width="7" height="7" x="3" y="14" rx="1" />
+                  </svg>
+                </span>
+                <h3>Frontend</h3>
+              </div>
+              <div class="pill-list">
+                <span class="pill">HTML5</span>
+                <span class="pill">CSS3</span>
+                <span class="pill">Bootstrap</span>
+                <span class="pill">React (Basics)</span>
+              </div>
+            </article>
+
+            <article class="bento-card skill-card skills-tablet-full span-4">
+              <div class="skill-card-head">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: wrench -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                    />
+                  </svg>
+                </span>
+                <h3>Tools &amp; IDEs</h3>
+              </div>
+              <div class="pill-list">
+                <span class="pill">Git</span>
+                <span class="pill">GitHub</span>
+                <span class="pill">IntelliJ IDEA</span>
+                <span class="pill">Eclipse</span>
+                <span class="pill">VS Code</span>
+                <span class="pill">Postman (Basics)</span>
+              </div>
+            </article>
+
+            <article class="bento-card concepts-strip span-12">
+              <span class="concepts-label">Core Concepts</span>
+              <div class="pill-list">
+                <span class="pill mono-pill">OOPs</span>
+                <span class="pill mono-pill">Collections Framework</span>
+                <span class="pill mono-pill">Exception Handling</span>
+                <span class="pill mono-pill">MVC Architecture</span>
+                <span class="pill mono-pill">RESTful Web Services</span>
+                <span class="pill mono-pill">SQL Query Optimization</span>
+                <span class="pill mono-pill">API Testing</span>
+                <span class="pill mono-pill">SDLC</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Showcase Section -->
+      <section id="projects" class="section section-tinted">
+        <div class="container">
+          <div class="section-header section-header-row" data-reveal="up">
+            <div>
+              <span class="section-index">03 / Projects</span>
+              <h2 class="section-title">Featured work &amp; live builds.</h2>
+              <p class="section-lead">
+                Inspected directly from my public GitHub repositories and
+                resume. Wireframe visuals are clearly labeled placeholders until
+                live screenshots are added.
+              </p>
+            </div>
+            <a
+              href="https://github.com/Gopalakrishnan2002?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-link"
+            >
+              <span>All GitHub Repositories</span>
+              <!-- Lucide: arrow-up-right -->
+              <svg
+                class="icon icon-sm"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Featured Project Spotlight -->
+          <article
+            class="bento-card project-featured bento-accent-glow"
+            data-project-id="nammacricket"
+            data-reveal="up"
+          >
+            <div class="project-featured-body">
+              <div class="project-meta-row">
+                <span class="badge-featured">
+                  <!-- Lucide: star -->
+                  <svg
+                    class="icon icon-xs"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  Featured Project
+                </span>
+                <span class="project-year">React 19 · Vite</span>
+              </div>
+
+              <h3 class="project-title">Namma Cricket — Live Scoreboard</h3>
+              <p class="project-desc">
+                Interactive cricket match scoreboard built with React and Vite
+                for tracking runs, wickets, overs, extras, player setup, and
+                over-by-over match history in real time.
+              </p>
+
+              <ul class="project-bullets">
+                <li>
+                  Ball-by-ball run, dot ball, extra, and wicket scoring controls
+                  with batsman/bowler setup validation.
+                </li>
+                <li>
+                  Automatic over completion after 6 legal balls, recording each
+                  over summary in match history.
+                </li>
+              </ul>
+
+              <div class="tech-list">
+                <span class="tech-tag">React 19</span>
+                <span class="tech-tag">Vite</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">CSS3</span>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="https://github.com/Gopalakrishnan2002/Nammacricket"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  <svg
+                    class="icon icon-xs"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.55 2.55 0 0 0 3.49 1 2.56 2.56 0 0 1 .76-1.6c-2.66-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.23-3.22 4.3 4.3 0 0 1 .12-3.17s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23a4.3 4.3 0 0 1 .12 3.17 4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.63-5.48 5.92a2.86 2.86 0 0 1 .82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"
+                    />
+                  </svg>
+                  <span>View on GitHub</span>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm project-detail-trigger"
+                  data-open-project="nammacricket"
+                >
+                  <span>Details</span>
+                  <svg
+                    class="icon icon-xs"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+                <span class="repo-pending">Live URL returned 404 — redeploy pending</span>
+              </div>
+            </div>
+
+            <!-- Honest labeled wireframe preview placeholder -->
+            <div class="project-shot shot-featured" aria-hidden="true">
+              <div class="shot-placeholder">
+                <div class="shot-badge">Placeholder · Screenshot Pending</div>
+                <div class="shot-wireframe wf-cricket">
+                  <div class="wf-bar">
+                    <span></span><span></span><span></span>
+                    <em>github.com/Gopalakrishnan2002/Nammacricket</em>
+                  </div>
+                  <div class="wf-score-block">
+                    <span class="wf-score-label">LIVE SCOREBOARD UI</span>
+                    <div class="wf-score-line">
+                      <span class="wf-pill-wide"></span>
+                      <span class="wf-pill-sm"></span>
+                    </div>
+                    <div class="wf-balls-row">
+                      <span>1</span><span>4</span><span>·</span><span>W</span
+                      ><span>2</span><span>6</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Category Filter Controls -->
+          <div
+            class="filter-bar"
+            role="tablist"
+            aria-label="Filter projects by category"
+            data-reveal="up"
+          >
+            <button
+              type="button"
+              class="filter-btn active"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All <span class="filter-count">8</span>
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="react"
+              aria-pressed="false"
+            >
+              React <span class="filter-count">2</span>
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="web"
+              aria-pressed="false"
+            >
+              Web &amp; UI <span class="filter-count">4</span>
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="java"
+              aria-pressed="false"
+            >
+              Java &amp; SQL <span class="filter-count">1</span>
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="academic"
+              aria-pressed="false"
+            >
+              AI / Academic <span class="filter-count">1</span>
+            </button>
+          </div>
+
+          <!-- Filterable Project Cards Grid -->
+          <div class="projects-showcase-grid" id="projects-grid">
+            <!-- Card 1: Namma Cricket (also searchable/filterable in grid) -->
+            <article
+              class="bento-card showcase-card"
+              data-category="react"
+              data-project-id="nammacricket"
+            >
+              <button
+                type="button"
+                class="shot-button"
+                data-open-project="nammacricket"
+                aria-label="Open details for Namma Cricket Live Scoreboard"
+              >
+                <div class="shot-placeholder shot-compact">
+                  <span class="shot-badge">Placeholder</span>
+                  <div class="wf-mini wf-mini-score">
+                    <span class="wf-line-lg"></span>
+                    <div class="wf-dots-6">
+                      <i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                  </div>
+                </div>
+              </button>
+              <div class="showcase-body">
+                <div class="showcase-meta">
+                  <span class="cat-chip">React</span>
+                  <span class="status-muted">GitHub Ready</span>
+                </div>
+                <h3 class="showcase-title">Namma Cricket</h3>
+                <p class="showcase-desc">
+                  Cricket live score calculator with player setup, extras,
+                  wickets, and automatic over-by-over summary history.
+                </p>
+                <div class="tech-list">
+                  <span class="tech-tag">React 19</span>
+                  <span class="tech-tag">Vite</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+                <div class="card-actions">
+                  <a
+                    href="https://github.com/Gopalakrishnan2002/Nammacricket"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-link-btn"
+                  >
+                    GitHub
+                  </a>
+                  <span class="repo-pending">Redeploy pending</span>
+                  <button
+                    type="button"
+                    class="card-link-btn is-ghost"
+                    data-open-project="nammacricket"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: QR Code Generator (REAL React 19 repo + Vercel live!) -->
+            <article
+              class="bento-card showcase-card"
+              data-category="react"
+              data-project-id="qr-generator"
+            >
+              <button
+                type="button"
+                class="shot-button"
+                data-open-project="qr-generator"
+                aria-label="Open details for QR Code Generator"
+              >
+                <div class="shot-placeholder shot-compact">
+                  <span class="shot-badge">Placeholder</span>
+                  <div class="wf-mini wf-mini-qr">
+                    <span class="wf-qr-box"></span>
+                    <span class="wf-line-sm"></span>
+                  </div>
+                </div>
+              </button>
+              <div class="showcase-body">
+                <div class="showcase-meta">
+                  <span class="cat-chip">React</span>
+                  <span class="status-muted">GitHub Ready</span>
+                </div>
+                <h3 class="showcase-title">QR Code Generator</h3>
+                <p class="showcase-desc">
+                  Converts any URL or text input into an instant SVG QR code
+                  with one-click PNG export via HTML5 canvas.
+                </p>
+                <div class="tech-list">
+                  <span class="tech-tag">React 19</span>
+                  <span class="tech-tag">qrcode.react</span>
+                  <span class="tech-tag">Vite</span>
+                </div>
+                <div class="card-actions">
+                  <a
+                    href="https://github.com/Gopalakrishnan2002/QR-Generator"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-link-btn"
+                  >
+                    GitHub
+                  </a>
+                  <span class="repo-pending">Redeploy pending</span>
+                  <button
+                    type="button"
+                    class="card-link-btn is-ghost"
+                    data-open-project="qr-generator"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: To-Do List (REAL Vanilla JS + localStorage repo + Vercel!) -->
+            <article
+              class="bento-card showcase-card"
+              data-category="web"
+              data-project-id="todo-list"
+            >
+              <button
+                type="button"
+                class="shot-button"
+                data-open-project="todo-list"
+                aria-label="Open details for To-Do List"
+              >
+                <div class="shot-placeholder shot-compact">
+                  <span class="shot-badge">Placeholder</span>
+                  <div class="wf-mini wf-mini-list">
+                    <span><i></i><em></em></span>
+                    <span><i></i><em></em></span>
+                    <span><i></i><em></em></span>
+                  </div>
+                </div>
+              </button>
+              <div class="showcase-body">
+                <div class="showcase-meta">
+                  <span class="cat-chip">Web &amp; UI</span>
+                  <span class="status-live">Live Demo</span>
+                </div>
+                <h3 class="showcase-title">To-Do List</h3>
+                <p class="showcase-desc">
+                  Add, edit, and delete daily tasks with automatic browser
+                  localStorage persistence. Built with pure HTML, CSS, and JS.
+                </p>
+                <div class="tech-list">
+                  <span class="tech-tag">HTML5</span>
+                  <span class="tech-tag">CSS3</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+                <div class="card-actions">
+                  <a
+                    href="https://github.com/Gopalakrishnan2002/Do-to-list"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-link-btn"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="https://do-to-list-mu.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-link-btn is-primary"
+                  >
+                    Live Demo
+                  </a>
+                  <button
+                    type="button"
+                    class="card-link-btn is-ghost"
+                    data-open-project="todo-list"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: Personal Portfolio (REAL repo + Vercel!) -->
+            <article
+              class="bento-card showcase-card"
+              data-category="web"
+              data-project-id="portfolio"
+            >
+              <button
+                type="button"
+                class="shot-button"
+                data-open-project="portfolio"
+                aria-label="Open details for Personal Portfolio"
+              >
+                <div class="shot-placeholder shot-compact">
+                  <span class="shot-badge">Placeholder</span>
+                  <div class="wf-mini wf-mini-bento">
+                    <span class="b1"></span>
+                    <span class="b2"></span>
+                    <span class="b3"></span>
+                  </div>
+                </div>
+              </button>
+              <div class="showcase-body">
+                <div class="showcase-meta">
+                  <span class="cat-chip">Web &amp; UI</span>
+                  <span class="status-live">Live Demo</span>
+                </div>
+                <h3 class="showcase-title">Personal Portfolio</h3>
+                <p class="showcase-desc">
+                  Zero-build dark-navy Bento Grid portfolio featuring accessible
+                  light/dark themes, Lucide SVG icons, and category filtering.
+                </p>
+                <div class="tech-list">
+                  <span class="tech-tag">HTML5</span>
+                  <span class="tech-tag">CSS3</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+                <div class="card-actions">
+                  <a
+                    href="https://github.com/Gopalakrishnan2002/portfolio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-link-btn"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="https://portfolio-six-lilac-th90thrx8o.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-link-btn is-primary"
+                  >
+                    Live Demo
+                  </a>
+                  <button
+                    type="button"
+                    class="card-link-btn is-ghost"
+                    data-open-project="portfolio"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 5: Hotel & Events Landing Page (REAL repo + Vercel!) -->
+            <article
+              class="bento-card showcase-card"
+              data-category="web"
+              data-project-id="hotel-booking"
+            >
+              <button
+                type="button"
+                class="shot-button"
+                data-open-project="hotel-booking"
+                aria-label="Open details for Hotel Booking Landing Page"
+              >
+                <div class="shot-placeholder shot-compact">
+                  <span class="shot-badge">Placeholder</span>
+                  <div class="wf-mini wf-mini-page">
+                    <span class="p-nav"></span>
+                    <span class="p-hero"></span>
+                    <span class="p-row"></span>
+                  </div>
+                </div>
+              </button>
+              <div class="showcase-body">
+                <div class="showcase-meta">
+                  <span class="cat-chip">Web &amp; UI</span>
+                  <span class="status-live">Live Demo</span>
+                </div>
+                <h3 class="showcase-title">Hotel Booking UI</h3>
+                <p class="showcase-desc">
+                  Static responsive events and hospitality landing page layout
+                  crafted using Bootstrap 5 grid components and custom CSS.
+                </p>
+                <div class="tech-list">
+                  <span class="tech-tag">HTML5</span>
+                  <span class="tech-tag">CSS3</span>
+                  <span class="tech-tag">Bootstrap 5</span>
+                </div>
+                <div class="card-actions">
+                  <a
+                    href="https://github.com/Gopalakrishnan2002/Hotel-Booking2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-link-btn"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="https://hotel-booking-m6to.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-link-btn is-primary"
+                  >
+                    Live Demo
+                  </a>
+                  <button
+                    type="button"
+                    class="card-link-btn is-ghost"
+                    data-open-project="hotel-booking"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 6: Smart Agricultural AI Bot (Verified from Resume PDF) -->
+            <article
+              class="bento-card showcase-card"
+              data-category="academic"
+              data-project-id="agri-ai-bot"
+            >
+              <button
+                type="button"
+                class="shot-button"
+                data-open-project="agri-ai-bot"
+                aria-label="Open details for Smart Agricultural AI Bot for Farmers"
+              >
+                <div class="shot-placeholder shot-compact">
+                  <span class="shot-badge">Placeholder</span>
+                  <div class="wf-mini wf-mini-ai">
+                    <span class="ai-node"></span>
+                    <span class="ai-node mid"></span>
+                    <span class="ai-node"></span>
+                  </div>
+                </div>
+              </button>
+              <div class="showcase-body">
+                <div class="showcase-meta">
+                  <span class="cat-chip is-award">Best Project Award</span>
+                  <span class="status-muted">2024</span>
+                </div>
+                <h3 class="showcase-title">Smart Agricultural AI Bot</h3>
+                <p class="showcase-desc">
+                  Android AI application for plant disease detection, soil
+                  analysis, crop prediction (ANN/MLP/RF), and RNN/NLP chatbot.
+                </p>
+                <div class="tech-list">
+                  <span class="tech-tag">Android</span>
+                  <span class="tech-tag">ANN &amp; MLP</span>
+                  <span class="tech-tag">NLP</span>
+                </div>
+                <div class="card-actions">
+                  <span class="repo-pending">Source not public</span>
+                  <button
+                    type="button"
+                    class="card-link-btn is-ghost"
+                    data-open-project="agri-ai-bot"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 7: Student Management System (No public GitHub repo) -->
+            <article
+              class="bento-card showcase-card"
+              data-category="java"
+              data-project-id="student-mgmt"
+            >
+              <button
+                type="button"
+                class="shot-button"
+                data-open-project="student-mgmt"
+                aria-label="Open details for Student Management System"
+              >
+                <div class="shot-placeholder shot-compact">
+                  <span class="shot-badge">Placeholder</span>
+                  <div class="wf-mini wf-mini-table">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+              </button>
+              <div class="showcase-body">
+                <div class="showcase-meta">
+                  <span class="cat-chip">Java &amp; SQL</span>
+                  <span class="status-muted">Portfolio Item</span>
+                </div>
+                <h3 class="showcase-title">Student Management System</h3>
+                <p class="showcase-desc">
+                  Application for managing student records, enrollment, and
+                  academic tracking via a centralized relational SQL database.
+                </p>
+                <div class="tech-list">
+                  <span class="tech-tag">Java</span>
+                  <span class="tech-tag">SQL</span>
+                  <span class="tech-tag">JDBC</span>
+                </div>
+                <div class="card-actions">
+                  <span class="repo-pending">Repo not public</span>
+                  <button
+                    type="button"
+                    class="card-link-btn is-ghost"
+                    data-open-project="student-mgmt"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 8: E-commerce Website (No public GitHub repo) -->
+            <article
+              class="bento-card showcase-card"
+              data-category="web"
+              data-project-id="ecommerce"
+            >
+              <button
+                type="button"
+                class="shot-button"
+                data-open-project="ecommerce"
+                aria-label="Open details for E-commerce Website"
+              >
+                <div class="shot-placeholder shot-compact">
+                  <span class="shot-badge">Placeholder</span>
+                  <div class="wf-mini wf-mini-shop">
+                    <span></span><span></span>
+                  </div>
+                </div>
+              </button>
+              <div class="showcase-body">
+                <div class="showcase-meta">
+                  <span class="cat-chip">Web &amp; UI</span>
+                  <span class="status-muted">Portfolio Item</span>
+                </div>
+                <h3 class="showcase-title">E-commerce Website</h3>
+                <p class="showcase-desc">
+                  Responsive storefront featuring product browsing and a dynamic
+                  shopping cart experience across desktop and mobile devices.
+                </p>
+                <div class="tech-list">
+                  <span class="tech-tag">HTML5</span>
+                  <span class="tech-tag">CSS3</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+                <div class="card-actions">
+                  <span class="repo-pending">Repo not public</span>
+                  <button
+                    type="button"
+                    class="card-link-btn is-ghost"
+                    data-open-project="ecommerce"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accessible Project Detail Modal -->
+      <div
+        id="project-modal"
+        class="project-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        hidden
+      >
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-dialog" role="document">
+          <div class="modal-header">
+            <div>
+              <span id="modal-category" class="modal-category"></span>
+              <h3 id="modal-title" class="modal-title"></h3>
+            </div>
+            <button
+              type="button"
+              id="modal-close-btn"
+              class="icon-btn"
+              aria-label="Close project details"
+              data-close-modal
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <div class="modal-preview-note" id="modal-preview-note">
+              No verified screenshot file is committed yet — links below open
+              the real repository and live deployment when available.
+            </div>
+            <p id="modal-desc" class="modal-desc"></p>
+
+            <div class="modal-section">
+              <h4>Verified Highlights</h4>
+              <ul id="modal-features" class="project-bullets"></ul>
+            </div>
+
+            <div class="modal-section">
+              <h4>Technologies Used</h4>
+              <div id="modal-tech" class="tech-list"></div>
+            </div>
+
+            <div class="modal-section" id="modal-source-note-wrap">
+              <p id="modal-source-note" class="modal-source-note"></p>
+            </div>
+          </div>
+
+          <div class="modal-footer" id="modal-actions"></div>
+        </div>
+      </div>
+
+      <!-- Experience Section -->
+      <section id="experience" class="section">
+        <div class="container">
+          <div class="section-header" data-reveal="up">
+            <span class="section-index">04 / Experience</span>
+            <h2 class="section-title">Industry experience.</h2>
+          </div>
+
+          <article class="bento-card exp-bento" data-reveal="up">
+            <div class="exp-rail">
+              <span class="timeline-date">May 2025 – July 2025</span>
+              <span class="exp-kind">Full Stack Internship</span>
+              <p class="exp-company">Codveda Technologies</p>
+            </div>
+            <div class="exp-body">
+              <h3 class="exp-role">Full Stack Developer Intern</h3>
+              <ul class="timeline-list">
+                <li>
+                  Developed RESTful APIs using Java and Spring Boot following
+                  MVC architecture.
+                </li>
+                <li>
+                  Implemented CRUD operations and integrated backend services
+                  with MySQL databases.
+                </li>
+                <li>
+                  Optimized SQL queries to improve application performance.
+                </li>
+                <li>
+                  Built responsive UI components using HTML, CSS, and
+                  JavaScript.
+                </li>
+                <li>Used Git and GitHub for collaborative version control.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Education Bento Section -->
+      <section id="education" class="section section-tinted">
+        <div class="container">
+          <div class="section-header" data-reveal="up">
+            <span class="section-index">05 / Education</span>
+            <h2 class="section-title">Academic path &amp; training.</h2>
+          </div>
+
+          <div class="bento-grid bento-edu" data-reveal="up">
+            <article class="bento-card edu-card span-6">
+              <div class="edu-top">
+                <span class="timeline-date">Oct 2024 – Present</span>
+                <span class="exp-kind">Training</span>
+              </div>
+              <h3 class="edu-title">Java Full Stack Developer Training</h3>
+              <p class="edu-org">QSpiders, Chennai</p>
+              <p class="edu-desc">
+                Intensive hands-on program covering Core Java, JDBC, Servlets,
+                JSP, Spring, Spring Boot, Hibernate, MySQL backend development,
+                and mini projects.
+              </p>
+            </article>
+
+            <article class="bento-card edu-card span-6">
+              <div class="edu-top">
+                <span class="timeline-date">2020 – 2024</span>
+                <span class="chip-badge">CGPA 8.0</span>
+              </div>
+              <h3 class="edu-title">
+                B.E. Computer Science &amp; Engineering
+              </h3>
+              <p class="edu-org">
+                N.S.N College of Engineering and Technology, Karur
+              </p>
+              <p class="edu-desc">
+                Built a strong foundation in software engineering, data
+                structures, algorithms, database systems, and full-stack web
+                development.
+              </p>
+            </article>
+
+            <article class="bento-card school-card span-6">
+              <div>
+                <span class="school-degree">HSC · 2020</span>
+                <p class="school-name">
+                  M.S.P. Solai Nadar Memorial Higher Secondary School, Dindigul
+                </p>
+              </div>
+              <span class="school-score">61%</span>
+            </article>
+
+            <article class="bento-card school-card span-6">
+              <div>
+                <span class="school-degree">SSLC · 2018</span>
+                <p class="school-name">
+                  John Paul Higher Secondary School, Dindigul
+                </p>
+              </div>
+              <span class="school-score">70%</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resume Bento Section -->
+      <section id="resume" class="section">
+        <div class="container">
+          <div class="section-header" data-reveal="up">
+            <span class="section-index">06 / Resume</span>
+            <h2 class="section-title">Resume &amp; quick preview.</h2>
+            <p class="section-lead">
+              Download my latest one-page PDF resume or preview it inline
+              without leaving the page.
+            </p>
+          </div>
+
+          <div class="bento-card resume-bento bento-accent-glow" data-reveal="up">
+            <div class="resume-top">
+              <div class="resume-info">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: file-text -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
+                    />
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                    <path d="M10 9H8" />
+                    <path d="M16 13H8" />
+                    <path d="M16 17H8" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="resume-title">Gopalakrishnan.v.pdf</h3>
+                  <p class="resume-meta">
+                    1 Page · PDF Document · B.E. CSE (2024) · Codveda Intern
+                  </p>
+                </div>
+              </div>
+
+              <div class="resume-actions">
+                <a
+                  href="Gopalakrishnan.v.pdf"
+                  download="Gopala-Krishnan-Resume.pdf"
+                  class="btn btn-primary btn-sm"
+                >
+                  <svg
+                    class="icon icon-xs"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" x2="12" y1="15" y2="3" />
+                  </svg>
+                  <span>Download Resume</span>
+                </a>
+
+                <button
+                  type="button"
+                  id="toggle-resume-preview"
+                  class="btn btn-secondary btn-sm"
+                  aria-expanded="false"
+                  aria-controls="resume-preview-panel"
+                >
+                  <!-- Lucide: eye -->
+                  <svg
+                    class="icon icon-xs"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                    />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span id="resume-preview-btn-label">Preview Resume</span>
+                </button>
+
+                <a
+                  href="Gopalakrishnan.v.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost btn-sm"
+                >
+                  <span>Open in New Tab</span>
+                  <svg
+                    class="icon icon-xs"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 3h6v6" />
+                    <path d="M10 14 21 3" />
+                    <path
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div
+              id="resume-preview-panel"
+              class="resume-preview-panel"
+              hidden
+            >
+              <iframe
+                id="resume-iframe"
+                data-src="Gopalakrishnan.v.pdf#view=FitH"
+                title="Preview of Gopala Krishnan V Resume PDF"
+                class="resume-iframe"
+              ></iframe>
+              <p class="resume-fallback-note">
+                If your browser does not display embedded PDFs (common on some
+                mobile browsers), use
+                <a
+                  href="Gopalakrishnan.v.pdf"
+                  download="Gopala-Krishnan-Resume.pdf"
+                  class="inline-accent-link"
+                  >Download Resume</a
+                >
+                or
+                <a
+                  href="Gopalakrishnan.v.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-accent-link"
+                  >Open in New Tab</a
+                >.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Bento Section -->
+      <section id="contact" class="section section-tinted">
+        <div class="container">
+          <div class="section-header" data-reveal="up">
+            <span class="section-index">07 / Contact</span>
+            <h2 class="section-title">Let's build something reliable.</h2>
+            <p class="section-lead">
+              Open to Java Developer, Full Stack Developer, and Associate
+              Software Engineer roles.
+            </p>
+          </div>
+
+          <div class="bento-grid bento-contact">
+            <div class="contact-stack span-5" data-reveal="up">
+              <div class="bento-card contact-card">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: mail -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <div class="contact-details">
+                  <span class="contact-label">Email</span>
+                  <a
+                    href="mailto:gopal2002krishna@gmail.com"
+                    class="contact-value"
+                  >
+                    gopal2002krishna@gmail.com
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  id="copy-email-btn"
+                  class="copy-btn"
+                  aria-label="Copy email address"
+                  data-email="gopal2002krishna@gmail.com"
+                >
+                  <!-- Lucide: copy -->
+                  <svg
+                    class="icon icon-xs"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                    <path
+                      d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+
+              <div class="bento-card contact-card">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: phone -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                    />
+                  </svg>
+                </span>
+                <div class="contact-details">
+                  <span class="contact-label">Phone / WhatsApp</span>
+                  <a href="tel:+919626827331" class="contact-value">
+                    +91 96268 27331
+                  </a>
+                </div>
+              </div>
+
+              <div class="bento-card contact-card">
+                <span class="card-icon" aria-hidden="true">
+                  <!-- Lucide: map-pin -->
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                    />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div class="contact-details">
+                  <span class="contact-label">Location</span>
+                  <p class="contact-value">Dindigul, Tamil Nadu, India</p>
+                </div>
+              </div>
+
+              <div class="social-row" aria-label="Social links">
+                <a
+                  href="https://github.com/Gopalakrishnan2002"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-btn"
+                  aria-label="GitHub profile"
+                >
+                  <svg
+                    class="icon icon-sm"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.55 2.55 0 0 0 3.49 1 2.56 2.56 0 0 1 .76-1.6c-2.66-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.23-3.22 4.3 4.3 0 0 1 .12-3.17s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23a4.3 4.3 0 0 1 .12 3.17 4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.63-5.48 5.92a2.86 2.86 0 0 1 .82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"
+                    />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/gopalakrishnan02/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-btn"
+                  aria-label="LinkedIn profile"
+                >
+                  <svg
+                    class="icon icon-sm"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"
+                    />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+
+                <a
+                  href="https://wa.me/919626827331"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-btn"
+                  aria-label="Message on WhatsApp"
+                >
+                  <!-- Lucide: message-circle -->
+                  <svg
+                    class="icon icon-sm"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                  </svg>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="bento-card contact-form-card span-7" data-reveal="up">
+              <form id="contactForm" class="contact-form" novalidate>
                 <div class="form-row">
                   <div class="form-group">
-                    <label for="name">Name</label>
+                    <label for="name"
+                      >Name <span class="req-mark" aria-hidden="true">*</span></label
+                    >
                     <input
                       type="text"
                       id="name"
-                      placeholder="Joseph Vijay"
+                      name="name"
+                      placeholder="Your name"
+                      autocomplete="name"
+                      aria-describedby="name-error"
                       required
                     />
+                    <span
+                      id="name-error"
+                      class="field-error"
+                      role="alert"
+                      hidden
+                    ></span>
                   </div>
                   <div class="form-group">
-                    <label for="email">Mail</label>
+                    <label for="email"
+                      >Email
+                      <span class="req-mark" aria-hidden="true">*</span></label
+                    >
                     <input
                       type="email"
                       id="email"
-                      placeholder="Thalabathi@gamil.com"
+                      name="email"
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                      aria-describedby="email-error"
                       required
                     />
+                    <span
+                      id="email-error"
+                      class="field-error"
+                      role="alert"
+                      hidden
+                    ></span>
                   </div>
                 </div>
+
                 <div class="form-group">
-                  <label for="subject">Subject</label>
+                  <label for="subject"
+                    >Subject
+                    <span class="req-mark" aria-hidden="true">*</span></label
+                  >
                   <input
                     type="text"
                     id="subject"
-                    placeholder="Project Inquiry"
+                    name="subject"
+                    placeholder="Role opportunity or project inquiry"
+                    aria-describedby="subject-error"
                     required
                   />
+                  <span
+                    id="subject-error"
+                    class="field-error"
+                    role="alert"
+                    hidden
+                  ></span>
                 </div>
+
                 <div class="form-group">
-                  <label for="message">Message</label>
+                  <label for="message"
+                    >Message
+                    <span class="req-mark" aria-hidden="true">*</span></label
+                  >
                   <textarea
                     id="message"
+                    name="message"
                     rows="5"
-                    placeholder="How can I help you?"
+                    minlength="10"
+                    placeholder="Share a quick note about the role or project (min. 10 characters)..."
+                    aria-describedby="message-error"
                     required
                   ></textarea>
+                  <span
+                    id="message-error"
+                    class="field-error"
+                    role="alert"
+                    hidden
+                  ></span>
                 </div>
+
                 <button type="submit" class="btn btn-primary submit-btn">
-                  Send Message <i class="fas fa-paper-plane"></i>
+                  <span>Send via Email App</span>
+                  <!-- Lucide: send -->
+                  <svg
+                    class="icon icon-sm"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
+                    />
+                    <path d="m21.854 2.147-10.94 10.939" />
+                  </svg>
                 </button>
+
+                <p class="form-note">
+                  Opens a pre-filled email draft to
+                  <strong>gopal2002krishna@gmail.com</strong> in your mail app
+                  so no fake submission occurs and no API keys are exposed.
+                </p>
+
+                <div
+                  id="form-status"
+                  class="form-status"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></div>
               </form>
             </div>
           </div>
@@ -654,16 +2175,122 @@
       </section>
     </main>
 
+    <!-- Footer -->
     <footer class="footer">
       <div class="container footer-container">
-        <div class="footer-logo">
-          <a href="#" class="logo">Gopala <span>Krishnan</span></a>
+        <div class="footer-left">
+          <a href="#top" class="logo footer-logo">
+            <span class="logo-mark" aria-hidden="true">GK</span>
+            <span class="logo-text">Gopala <span>Krishnan</span></span>
+          </a>
+          <p class="copyright">
+            &copy; <span id="year">2026</span> Gopala Krishnan V. All rights
+            reserved.
+          </p>
         </div>
-        <p class="copyright">
-          &copy; <span id="year"></span> All Rights Reserved.
-        </p>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#resume">Resume</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#top" class="back-to-top" aria-label="Back to top">
+          <!-- Lucide: chevron-up -->
+          <svg
+            class="icon icon-sm"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m18 15-6-6-6 6" />
+          </svg>
+        </a>
       </div>
     </footer>
+
+    <!-- Floating Back to Top Button -->
+    <button
+      type="button"
+      id="floating-top-btn"
+      class="floating-top-btn"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      <!-- Lucide: arrow-up -->
+      <svg
+        class="icon icon-sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </svg>
+    </button>
+
+    <!-- Command Palette (Ctrl+K / Cmd+K) -->
+    <div
+      id="cmd-palette"
+      class="cmd-palette"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Quick command palette"
+      hidden
+    >
+      <div class="cmd-backdrop" data-close-cmd></div>
+      <div class="cmd-dialog" role="document">
+        <div class="cmd-input-row">
+          <svg
+            class="icon icon-sm cmd-search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="text"
+            id="cmd-input"
+            class="cmd-input"
+            placeholder="Jump to a section, project, or action..."
+            autocomplete="off"
+            aria-label="Search commands"
+          />
+          <button
+            type="button"
+            class="cmd-esc"
+            data-close-cmd
+            aria-label="Close command palette"
+          >
+            Esc
+          </button>
+        </div>
+        <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
+        <div class="cmd-footer">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+          <span><kbd>Enter</kbd> Select</span>
+          <span><kbd>Esc</kbd> Close</span>
+        </div>
+      </div>
+    </div>
 
     <script src="script.js"></script>
   </body>
